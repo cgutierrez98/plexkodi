@@ -1,0 +1,244 @@
+# Kodi Media Center language file
+# Addon Name: Plex Direct
+# Addon id: plugin.video.plex_direct
+# Addon Provider: Plex Direct
+msgid ""
+msgstr ""
+"Project-Id-Version: plugin.video.plex_direct\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#30001"
+msgid "Account"
+msgstr "Account"
+
+msgctxt "#30002"
+msgid "Connection"
+msgstr "Connection"
+
+msgctxt "#30003"
+msgid "Playback"
+msgstr "Playback"
+
+msgctxt "#30004"
+msgid "Plex Account"
+msgstr "Plex Account"
+
+msgctxt "#30005"
+msgid "Server"
+msgstr "Server"
+
+msgctxt "#30006"
+msgid "Network & Security"
+msgstr "Network & Security"
+
+msgctxt "#30007"
+msgid "Library & Sync"
+msgstr "Library & Sync"
+
+msgctxt "#30010"
+msgid "Sign in with Plex (PIN)"
+msgstr "Sign in with Plex (PIN)"
+
+msgctxt "#30011"
+msgid "Sign out"
+msgstr "Sign out"
+
+msgctxt "#30012"
+msgid "Manual X-Plex-Token (optional)"
+msgstr "Manual X-Plex-Token (optional)"
+
+msgctxt "#30013"
+msgid "Preferred server"
+msgstr "Preferred server"
+
+msgctxt "#30014"
+msgid "Switch server"
+msgstr "Switch server"
+
+msgctxt "#30020"
+msgid "Manual server URL (optional)"
+msgstr "Manual server URL (optional)"
+
+msgctxt "#30021"
+msgid "Probe timeout (seconds)"
+msgstr "Probe timeout (seconds)"
+
+msgctxt "#30022"
+msgid "SSL verification mode"
+msgstr "SSL verification mode"
+
+msgctxt "#30023"
+msgid "Automatic"
+msgstr "Automatic"
+
+msgctxt "#30024"
+msgid "Strict"
+msgstr "Strict"
+
+msgctxt "#30025"
+msgid "Always allow"
+msgstr "Always allow"
+
+msgctxt "#30026"
+msgid "Allow Plex Relay fallback"
+msgstr "Allow Plex Relay fallback"
+
+msgctxt "#30030"
+msgid "Items per page"
+msgstr "Items per page"
+
+msgctxt "#30031"
+msgid "Watched threshold (%)"
+msgstr "Watched threshold (%)"
+
+msgctxt "#30032"
+msgid "Progress sync interval (seconds)"
+msgstr "Progress sync interval (seconds)"
+
+msgctxt "#30033"
+msgid "Automatically load external subtitles"
+msgstr "Automatically load external subtitles"
+
+msgctxt "#30100"
+msgid "Sign in to Plex (PIN code)"
+msgstr "Sign in to Plex (PIN code)"
+
+msgctxt "#30101"
+msgid "Settings"
+msgstr "Settings"
+
+msgctxt "#30102"
+msgid "Continue Watching"
+msgstr "Continue Watching"
+
+msgctxt "#30103"
+msgid "Recently Added"
+msgstr "Recently Added"
+
+msgctxt "#30104"
+msgid "Search"
+msgstr "Search"
+
+msgctxt "#30105"
+msgid "Switch server"
+msgstr "Switch server"
+
+msgctxt "#30106"
+msgid "Reconnect"
+msgstr "Reconnect"
+
+msgctxt "#30107"
+msgid "Next page"
+msgstr "Next page"
+
+msgctxt "#30108"
+msgid "Mark as watched on Plex"
+msgstr "Mark as watched on Plex"
+
+msgctxt "#30109"
+msgid "Mark as unwatched on Plex"
+msgstr "Mark as unwatched on Plex"
+
+msgctxt "#30110"
+msgid "Local"
+msgstr "Local"
+
+msgctxt "#30111"
+msgid "Remote direct"
+msgstr "Remote direct"
+
+msgctxt "#30112"
+msgid "Remote IP"
+msgstr "Remote IP"
+
+msgctxt "#30113"
+msgid "Slow relay"
+msgstr "Slow relay"
+
+msgctxt "#30114"
+msgid "Manual"
+msgstr "Manual"
+
+msgctxt "#30115"
+msgid "Select video version"
+msgstr "Select video version"
+
+msgctxt "#30116"
+msgid "Select Plex server"
+msgstr "Select Plex server"
+
+msgctxt "#30117"
+msgid "Owned"
+msgstr "Owned"
+
+msgctxt "#30118"
+msgid "Shared"
+msgstr "Shared"
+
+msgctxt "#30119"
+msgid "Search Plex"
+msgstr "Search Plex"
+
+msgctxt "#30120"
+msgid "Signed in to Plex"
+msgstr "Signed in to Plex"
+
+msgctxt "#30121"
+msgid "Signed out of Plex"
+msgstr "Signed out of Plex"
+
+msgctxt "#30122"
+msgid "Go to https://plex.tv/link and enter code: {code}"
+msgstr "Go to https://plex.tv/link and enter code: {code}"
+
+msgctxt "#30123"
+msgid "PIN sign-in cancelled"
+msgstr "PIN sign-in cancelled"
+
+msgctxt "#30124"
+msgid "PIN expired. Please try again."
+msgstr "PIN expired. Please try again."
+
+msgctxt "#30125"
+msgid "Connected: {status}"
+msgstr "Connected: {status}"
+
+msgctxt "#30126"
+msgid "Connection failed: {error}"
+msgstr "Connection failed: {error}"
+
+msgctxt "#30127"
+msgid "Selected server: {name}"
+msgstr "Selected server: {name}"
+
+msgctxt "#30128"
+msgid "No Plex servers found"
+msgstr "No Plex servers found"
+
+msgctxt "#30129"
+msgid "No playable stream found"
+msgstr "No playable stream found"
+
+msgctxt "#30130"
+msgid "Plex authentication required"
+msgstr "Plex authentication required"
+
+msgctxt "#30131"
+msgid "Server unavailable — Reconnect"
+msgstr "Server unavailable — Reconnect"
+
+msgctxt "#30132"
+msgid "Marked as watched on Plex"
+msgstr "Marked as watched on Plex"
+
+msgctxt "#30133"
+msgid "Marked as unwatched on Plex"
+msgstr "Marked as unwatched on Plex"
+
+msgctxt "#30134"
+msgid "Action failed: {error}"
+msgstr "Action failed: {error}"

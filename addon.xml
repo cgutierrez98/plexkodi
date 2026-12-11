@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.plex_direct" name="Plex Direct" version="0.1.0" provider-name="Plex Direct">
+    <requires>
+        <import addon="xbmc.python" version="3.0.1"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="addon.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.service" library="service.py"/>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Direct Play Plex client with smart local and remote server discovery</summary>
+        <summary lang="es_ES">Cliente Plex Direct Play con detección inteligente de conexión local y remota</summary>
+        <description lang="en_GB">Lightweight native Kodi 21 Plex client focused on reliable remote and local Direct Play with parallel connection probing, external subtitles, and automatic timeline/scrobble sync.</description>
+        <description lang="es_ES">Cliente nativo ligero de Plex para Kodi 21 centrado en reproducción Direct Play fiable dentro y fuera de casa mediante sondeo paralelo de conexiones, subtítulos externos y sincronización automática con Plex.</description>
+        <platform>all</platform>
+        <license>GPL-2.0-or-later</license>
+        <assets>
+            <icon>resources/icon.png</icon>
+            <fanart>resources/fanart.png</fanart>
+        </assets>
+    </extension>
+</addon>
