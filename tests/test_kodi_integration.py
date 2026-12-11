@@ -550,6 +550,14 @@ def test_addon_manifest_and_settings_and_languages_are_valid() -> None:
     assert "RunPlugin(plugin://plugin.video.plex_direct/?action=logout)" in action_datas
     assert "RunPlugin(plugin://plugin.video.plex_direct/?action=switch_server)" in action_datas
 
+    for action_id in ("action_login", "action_logout", "action_switch_server"):
+        action_setting = settings_by_id[action_id]
+        control = action_setting.find("./control")
+        assert control is not None, f"Missing <control> on {action_id}"
+        assert control.attrib.get("type") == "button"
+        assert control.attrib.get("format") == "action"
+        assert control.findtext("close") == "true", f"Missing <close>true</close> on {action_id}"
+
     # Validate es_es and en_gb strings.po
     es_entries, es_empty = _parse_po_entries(es_po_path)
     en_entries, en_empty = _parse_po_entries(en_po_path)
@@ -799,6 +807,17 @@ def test_addon_router_unauthenticated_and_authenticated_flows(
                     }
                 }
             )
+        if url == "https://203-0-113-5.fakehash.plex.direct:32400/library/sections/2/all":
+            return _json_response(
+                {
+                    "MediaContainer": {
+                        "size": 0,
+                        "totalSize": 50,
+                        "offset": 0,
+                        "Metadata": [],
+                    }
+                }
+            )
         if url == "https://203-0-113-5.fakehash.plex.direct:32400/hubs/continueWatching":
             return _json_response(
                 {
@@ -883,6 +902,12 @@ def test_addon_router_unauthenticated_and_authenticated_flows(
     sec_urls = [url for _, url, _, _ in kodi_env.directory_items]
     assert sec_labels == ["Movie 1", "Movie 2", "Siguiente página"]
     assert sec_urls[-1] == "plugin://plugin.video.plex_direct/?action=section&section_id=1&offset=2"
+
+    # Empty page (items=(), total_size=50, offset=0) does NOT emit "Siguiente página"
+    kodi_env.directory_items.clear()
+    addon.run(["plugin://plugin.video.plex_direct/", "8", "?action=section&section_id=2&offset=0"])
+    assert kodi_env.directory_items == []
+    assert kodi_env.end_of_directory_calls[-1] == (8, True)
 
     # Continue Watching, Recently Added, Children, and Search routes
     kodi_env.directory_items.clear()
@@ -1276,4 +1301,38 @@ def test_service_player_forwards_actions_and_swallows_network_errors(
         ("POST", "/:/timeline", "playing"),
         ("POST", "/:/timeline", "stopped"),
         ("PUT", "/:/scrobble", None),
+    ]
+
+    # Third session failing via onPlayBackError() flushes stopped timeline and resets tracker
+    sent_requests.clear()
+    pending3 = PendingPlayback(
+        rating_key="44",
+        key="/library/metadata/44",
+        duration_ms=100_000,
+        base_url="https://203.0.113.5:32400",
+        token="fake-srv-token",
+        verify_ssl=False,
+        part_key="/library/parts/440/err.mkv",
+        created_at=3_000.0,
+    )
+    kodi_env.windows[10000].setProperty(kodi_settings.PROP_PENDING_PLAYBACK, pending3.to_json())
+    kodi_env.player_playing_file = "https://203.0.113.5:32400/library/parts/440/err.mkv?X-Plex-Token=fake-srv-token"
+    clock["now"] = 3_000.0
+    player.onPlayBackStarted()
+    assert player._tracker.is_active is True
+    clock["now"] = 3_010.0
+    kodi_env.player_time_s = 10.0
+    player.poll_tick()
+    clock["now"] = 3_015.0
+    player.onPlayBackError()
+
+    assert player._tracker.is_active is False
+    error_paths = [
+        (method, urllib.parse.urlsplit(url).path, params.get("state"), params.get("time"))
+        for method, url, params, _ in sent_requests
+        if params is not None
+    ]
+    assert error_paths == [
+        ("POST", "/:/timeline", "playing", 0),
+        ("POST", "/:/timeline", "stopped", 10_000),
     ]

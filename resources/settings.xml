@@ -6,12 +6,16 @@
                 <setting id="action_login" type="action" label="30010" help="">
                     <level>0</level>
                     <data>RunPlugin(plugin://plugin.video.plex_direct/?action=login)</data>
-                    <control type="button" format="action"/>
+                    <control type="button" format="action">
+                        <close>true</close>
+                    </control>
                 </setting>
                 <setting id="action_logout" type="action" label="30011" help="">
                     <level>0</level>
                     <data>RunPlugin(plugin://plugin.video.plex_direct/?action=logout)</data>
-                    <control type="button" format="action"/>
+                    <control type="button" format="action">
+                        <close>true</close>
+                    </control>
                 </setting>
                 <setting id="manual_token" type="string" label="30012" help="">
                     <level>1</level>
@@ -37,7 +41,9 @@
                 <setting id="action_switch_server" type="action" label="30014" help="">
                     <level>0</level>
                     <data>RunPlugin(plugin://plugin.video.plex_direct/?action=switch_server)</data>
-                    <control type="button" format="action"/>
+                    <control type="button" format="action">
+                        <close>true</close>
+                    </control>
                 </setting>
             </group>
             <group id="3" label="30004">

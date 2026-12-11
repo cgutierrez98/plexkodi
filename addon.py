@@ -481,7 +481,7 @@ def _handle_listing(
             )
             items = list(page.items)
             _render_media_items(handle, base_url, client, cache, settings, items, show_prefix=False)
-            if page.total_size > page.offset + len(items):
+            if items and page.total_size > page.offset + len(items):
                 next_offset = page.offset + len(items)
                 _add_directory_entry(
                     handle,

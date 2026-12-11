@@ -171,6 +171,10 @@ class PlexPlayer(xbmc.Player):
         except Exception as exc:
             xbmc.log(f"[Plex Direct Service] End sync error: {exc}", xbmc.LOGWARNING)
 
+    def onPlayBackError(self) -> None:
+        """Handle playback errors by resetting tracker and flushing stopped timeline."""
+        self.onPlayBackStopped()
+
     def poll_tick(self) -> None:
         """Sample current playback position and emit periodic timeline updates."""
         if not self._tracker.is_active:
